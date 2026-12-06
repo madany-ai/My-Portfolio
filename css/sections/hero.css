@@ -133,12 +133,12 @@
 }
 
 /* ======================
-   Hero Title — Oswald Display Font
+   Hero Title — Alexandria Bold Display Font
 ====================== */
 .hero-title {
-  font-family: var(--font-display);
-  font-size: var(--font-size-6xl);
-  font-weight: 700;
+  font-family: "Alexandria", "Cairo", sans-serif;
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: 800;
   margin-bottom: var(--spacing-sm);
   background: linear-gradient(
     135deg,
@@ -149,9 +149,8 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  line-height: 1.15;
+  line-height: 1.25;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
 }
 
 /* ======================
