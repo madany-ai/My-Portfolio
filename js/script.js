@@ -62,8 +62,8 @@ function initLangToggle() {
 
         // Update page title
         document.title = lang === 'en'
-            ? 'AI Automation Engineer | Save time & Effort | Mohamed Madany'
-            : 'مهندس أنظمة بالذكاء الاصطناعي | محمد مدني';
+            ? 'Mohamed Madany | Custom Business Systems Builder'
+            : 'محمد مدني | بناء أنظمة الشركات المخصصة';
 
         // Update typing words based on language
         updateTypingWords(lang);

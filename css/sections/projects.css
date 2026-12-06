@@ -389,12 +389,12 @@
 }
 
 /* ======================
-   Case Study Cards Grid (9 Videos)
+   Case Study Cards Grid (Curated 4 Systems)
 ====================== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.65rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
 }
 
 .case-card {
@@ -422,7 +422,7 @@
 
 .case-media {
   position: relative;
-  height: 205px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0b0e14;
 }

@@ -1,9 +1,9 @@
 /**
  * Projects Showcase
- * - Single source of truth for all case studies (bilingual AR/EN)
- * - Renders cards + filters, opens an in-page video modal
+ * - Single source of truth for flagship & curated case studies (bilingual AR/EN)
+ * - Focuses on Business ROI, time saved, and operational control (zero tech jargon)
+ * - Supports local MP4/WebM demos (e.g., Watanya ERP) and YouTube demos in-page
  * - Deep links: index.html#p=<project-id> opens the project directly
- *   (useful for sending a specific demo link in outreach messages)
  */
 (function () {
   'use strict';
@@ -11,345 +11,219 @@
   var WHATSAPP_NUMBER = '201001027923';
 
   var CATEGORIES = {
-    all:        { ar: 'كل الأنظمة',            en: 'All Systems' },
-    sales:      { ar: 'المبيعات والعملاء',     en: 'Sales & Leads' },
-    agents:     { ar: 'AI Agents',             en: 'AI Agents' },
-    automation: { ar: 'Automation وأدوات AI',  en: 'Automation & AI Tools' }
+    all:    { ar: 'كل الأنظمة',                en: 'All Systems' },
+    agents: { ar: 'وكلاء المبيعات والعملاء',   en: 'AI Sales & Support' },
+    sales:  { ar: 'أتمتة المبيعات والحجوزات', en: 'Sales & Automation' }
   };
 
+  /* Flagship systems opened via showcase CTA (not repeated in the 4-card grid) */
+  var FLAGSHIP_PROJECTS = [
+    {
+      id: 'watanya-erp',
+      category: 'all',
+      videos: ['_WIoqCwEjGw'],
+      industry: { ar: 'التجارة والتوريدات • نظام ERP متكامل', en: 'Trade & Supplies • Custom ERP' },
+      title: {
+        ar: 'نظام الإدارة المالية والمخازن المتكامل — الوطنية إيجيبت للتجارة والتوريدات',
+        en: 'End-to-End Financial & Inventory ERP — Watanya Egypt for Trade & Supplies'
+      },
+      tagline: {
+        ar: 'من عشرات شيتات الإكسيل المتفرقة لنظام واحد يوري المدير العام مكسبه وخسارته ومخازنه في ثواني.',
+        en: 'From dozens of scattered Excel sheets to one central system showing real-time profit, loss, and inventory in seconds.'
+      },
+      result: { ar: 'صفر تشتت إكسيل + قوائم مالية ومخازن متزنة 100%', en: 'Zero Excel chaos + 100% synced financials & inventory' },
+      problem: {
+        ar: 'الشركة كانت بتعتمد على ملفات إكسيل متفرقة للحسابات والمخازن والعملاء والموردين — ده كان بيسبب تضارب أرقام، تأخر في معرفة صافي الربح والخسارة، وصعوبة متابعة التحصيلات والمخزون وقت اتخاذ القرار.',
+        en: 'The company relied on scattered Excel files for accounting, inventory, clients, and suppliers — causing mismatched numbers, delayed profit/loss visibility, and slow collections tracking.'
+      },
+      solution: {
+        ar: 'بنينا نظام ERP مخصص 100% على مقاس شغل الوطنية إيجيبت: نقلنا بيانات الإكسيل بضغطة زر، وربطنا القيود اليومية، العملاء والموردين، المخازن، جرد آخر السنة، والقوائم المالية الخمسة في شاشة تنفيذية واحدة للمدير العام.',
+        en: 'We built a 100% custom ERP tailored to Watanya Egypt: one-click Excel migration, unified daily operations, customer/supplier sub-ledgers, warehouse tracking, year-end closing, and 5 real-time financial statements.'
+      },
+      features: [
+        { ar: 'لوحة مدير عام للمكسب والخسارة وتنبيهات الخطر الفورية', en: 'Executive dashboard with profit/loss & early risk alerts' },
+        { ar: 'استيراد وتوحيد شيتات الإكسيل السابقة بدون أخطاء', en: 'One-click import & unification of legacy Excel sheets' },
+        { ar: 'حسابات العملاء والموردين وكشوف حساب جاهزة للطباعة', en: 'Customer & supplier balances with printable statements' },
+        { ar: 'رقابة المخازن (وارد / منصرف / رصيد) وجرد 31/12', en: 'Warehouse stock tracking & year-end inventory valuation' },
+        { ar: 'تصدير فوري للقوائم المالية والتقارير (Excel & PDF)', en: 'Instant Excel & PDF export for all financial reports' }
+      ],
+      value: [
+        { ar: 'توفير ساعات طويلة من المراجعة والتجميع اليدوي أسبوعياً', en: 'Saves hours of manual reconciliation every week' },
+        { ar: 'المدير العام شايف بوضوح الشركة بتكسب ولا بتخسر وفين التسريب', en: 'Clear, instant visibility into profit, loss, and cash leaks' },
+        { ar: 'نظام مصمم على طريقة شغل الشركة وقابل للتوسع مع نموها', en: 'Tailored to company operations and ready to scale' }
+      ],
+      outcomes: [
+        { ar: 'صفر تشتت إكسيل', en: 'Zero Excel Chaos' },
+        { ar: 'متابعة لحظية للأرباح', en: 'Real-Time Profit' },
+        { ar: 'رقابة مخازن وعملاء', en: 'Stock & Client Control' },
+        { ar: 'تصدير PDF & Excel', en: '1-Click Reports' }
+      ]
+    }
+  ];
+
+  /* Curated Top 4 AI Sales & Automation Case Studies */
   var PROJECTS = [
     {
       id: 'home-services-funnel',
       category: 'sales',
-      image: 'images/projects/booking_funnel_ai.webp',
+      image: 'images/projects/thumb-booking-funnel.webp',
       videos: ['EDAJnDC4m5g'],
-      industry: { ar: 'الخدمات المنزلية', en: 'Home Services' },
+      industry: { ar: 'شركات الخدمات', en: 'Service Businesses' },
       title: {
-        ar: 'نظام جلب وحجز العملاء بالـ AI لشركات الخدمات المنزلية',
-        en: 'AI Lead Capture & Booking Funnel for Home Services'
+        ar: 'نظام جلب وحجز العملاء تلقائياً 24/7',
+        en: '24/7 Automated Lead Capture & Booking System'
       },
       tagline: {
-        ar: 'العميل اللي بيكلمك بالليل مش هيروح للمنافس — الـ AI بيرد عليه ويحجزله وانت نايم.',
-        en: 'Losing leads after hours? The AI qualifies and books them while you sleep.'
+        ar: 'العميل اللي بيكلمك بالليل مش هيروح للمنافس — النظام بيرد عليه ويحجزله وانت نايم.',
+        en: 'Stop losing after-hours leads to competitors — the system qualifies and books them while you sleep.'
       },
-      result: { ar: 'حجوزات مؤكدة 24/7 بدون موظف مبيعات', en: '24/7 confirmed bookings, no sales staff needed' },
+      result: { ar: 'حجوزات مؤكدة 24/7 بدون موظف مبيعات إضافي', en: '24/7 confirmed bookings without extra sales staff' },
       problem: {
-        ar: 'كل مكالمة أو رسالة واتساب مش بيترد عليها بعد مواعيد العمل = شغلانة راحت للمنافس. العميل محتاج رد في دقايق مش تاني يوم الصبح.',
-        en: 'Every unanswered call or WhatsApp message after hours is a job handed to a competitor. Customers need an answer in minutes — not the next morning.'
+        ar: 'كل مكالمة أو رسالة واتساب مش بيترد عليها بعد مواعيد العمل معناها عميل راح للمنافس. العميل محتاج رد في دقايق مش تاني يوم الصبح.',
+        en: 'Every unanswered call or WhatsApp message after hours is revenue handed to a competitor. Customers expect answers in minutes, not next morning.'
       },
       solution: {
-        ar: 'نظام متكامل من 6 خطوات: إعلانات مستهدفة ← Landing Page عالية التحويل ← AI Agent على واتساب يرد فوراً ويأهّل العميل بأسئلة تشخيصية ← يحجز الموعد مباشرة في Google Calendar.',
-        en: 'A 6-step machine: targeted ads → high-converting landing page → an instant WhatsApp AI agent that qualifies the lead with diagnostic questions → books the appointment straight into Google Calendar.'
+        ar: 'نظام مبيعات متكامل يستقبل العميل من الإعلان، يأهّله فوراً على واتساب بأسئلة ذكية، ويحجز له الموعد مباشرة في جدول الشركة مع متابعة تلقائية.',
+        en: 'An end-to-end sales funnel that captures ad leads, qualifies them instantly on WhatsApp, and books confirmed appointments directly onto your team calendar.'
       },
       features: [
-        { ar: 'إدارة حملات Meta و Google و YouTube', en: 'Meta, Google & YouTube campaign management' },
-        { ar: 'Landing Page مصممة للتحويل', en: 'Conversion-focused landing page & copy' },
-        { ar: 'AI Agent على واتساب يرد ويأهّل فوراً', en: 'Instant WhatsApp AI qualification' },
-        { ar: 'حجز تلقائي في Google Calendar', en: 'Automatic booking into Google Calendar' },
-        { ar: 'متابعة متعددة القنوات للعملاء', en: 'Multi-channel follow-up sequences' }
+        { ar: 'استقبال وتأهيل كل عميل جديد في ثواني', en: 'Instant lead qualification in seconds' },
+        { ar: 'رد تلقائي ذكي على واتساب باللهجة المناسبة', en: 'Natural WhatsApp conversation & follow-up' },
+        { ar: 'حجز المواعيد مباشرة في جدول الفريق', en: 'Direct appointment booking into your calendar' },
+        { ar: 'تسجيل كل عميل ومتابعته حتى إتمام البيع', en: 'Full lead tracking until close' }
       ],
       value: [
-        { ar: 'مفيش عميل بيضيع بسبب التأخير في الرد', en: 'No more revenue lost to after-hours silence' },
-        { ar: 'جدول مليان مواعيد بدون عملية بيع يدوية', en: 'A full calendar without a manual sales process' },
-        { ar: 'تكبير عدد العملاء بدون زيادة الموظفين', en: 'Scale lead intake without scaling headcount' }
+        { ar: 'مفيش عميل بيضيع بسبب التأخير في الرد', en: 'Zero revenue lost to slow response times' },
+        { ar: 'جدول مليان مواعيد بيع مؤكدة بدون مجهود يدوي', en: 'A full calendar of qualified appointments' },
+        { ar: 'زيادة المبيعات بدون زيادة عدد الموظفين', en: 'Scale client intake without scaling headcount' }
       ],
-      tech: ['n8n', 'OpenAI', 'WhatsApp API', 'Google Calendar', 'Meta Ads']
+      outcomes: [
+        { ar: 'رد في ثواني 24/7', en: '24/7 Instant Reply' },
+        { ar: 'حجوزات مؤكدة', en: 'Confirmed Bookings' },
+        { ar: 'صفر عملاء ضائعين', en: 'Zero Lost Leads' }
+      ]
     },
     {
       id: 'whatsapp-agent',
       category: 'agents',
-      image: 'images/projects/whatsapp_ai_agent.webp',
+      image: 'images/projects/thumb-whatsapp-agent.webp',
       videos: ['U_SzGpGQdeI'],
-      industry: { ar: 'عيادات • صالونات • خدمات', en: 'Clinics • Salons • Services' },
+      industry: { ar: 'عيادات • مراكز • خدمات', en: 'Clinics • Centers • Services' },
       title: {
-        ar: 'AI Agent على واتساب لحجز المواعيد وخدمة العملاء',
-        en: 'WhatsApp AI Agent for Appointments & Support'
+        ar: 'وكيل واتساب الذكي لحجز المواعيد وخدمة العملاء',
+        en: 'WhatsApp AI Agent for Appointments & Client Support'
       },
       tagline: {
-        ar: 'البيزنس بتاعك متاح دايماً على القناة اللي عملاءك بيستخدموها فعلاً.',
-        en: 'Your business, always available on the channel your customers already use.'
+        ar: 'بيزنس شغال طول اليوم على واتساب — يحجز، يجاوب، ويذكّر العملاء بالموعد تلقائياً.',
+        en: 'Always-on service on WhatsApp — booking appointments, answering questions, and cutting no-shows.'
       },
       result: { ar: 'حجوزات تلقائية + تقليل الغياب بالتذكيرات', en: 'Auto-bookings + fewer no-shows via reminders' },
       problem: {
-        ar: 'العيادات والصالونات ومقدمي الخدمات بتجيلهم طلبات حجز وأسئلة طول اليوم. رسالة فايتة = فلوس فايتة، والجدولة اليدوية بطيئة ومليانة أخطاء.',
-        en: 'Clinics, salons and service providers get booking requests around the clock. Missed messages mean missed revenue, and manual scheduling is slow and error-prone.'
+        ar: 'العيادات ومقدمي الخدمات بتجيلهم طلبات حجز وأسئلة طول اليوم. الرسالة الفايتة معناها فلوس ضايعة، والجدولة اليدوية بطيئة ومليانة أخطاء.',
+        en: 'Clinics and service businesses receive booking requests around the clock. Missed messages mean lost revenue, and manual scheduling is slow and error-prone.'
       },
       solution: {
-        ar: 'AI Agent ذكي على واتساب بيتكلم مع العميل بشكل طبيعي، يجمع بيانات الحجز، يأكد الموعد تلقائياً، ويبعت تذكيرات — مع تحويل سلس لموظف بشري وقت الحاجة.',
-        en: 'An intelligent WhatsApp agent that converses naturally, collects booking details, confirms appointments automatically and sends reminders — with smooth human handoff when needed.'
+        ar: 'وكيل ذكي على واتساب بيتكلم مع العميل بشكل طبيعي، يجمع بيانات الحجز، يأكد الموعد، ويبعت تذكير قبل الموعد — مع تحويل سلس لموظف بشري وقت الحاجة.',
+        en: 'An intelligent WhatsApp rep that chats naturally, collects booking details, confirms slots automatically, and sends reminders — with smooth human handoff when needed.'
       },
       features: [
-        { ar: 'محادثة طبيعية بالعربي على واتساب', en: 'Natural conversations on WhatsApp' },
-        { ar: 'حجز وتأكيد المواعيد تلقائياً', en: 'Automated booking & confirmation' },
-        { ar: 'الرد على الأسئلة الشائعة', en: 'FAQ handling & support' },
-        { ar: 'رسائل تذكير قبل الموعد', en: 'Automated reminder messages' },
-        { ar: 'تحويل لموظف بشري عند الحاجة', en: 'Escalation to a human agent' },
-        { ar: 'تسجيل كل المحادثات في CRM', en: 'CRM logging of every interaction' }
+        { ar: 'محادثة طبيعية بالعربي على واتساب', en: 'Natural Arabic & English WhatsApp support' },
+        { ar: 'حجز وتأكيد وتعديل المواعيد تلقائياً', en: 'Automated booking, confirmation & rescheduling' },
+        { ar: 'الرد الفوري على الأسئلة والأسعار', en: 'Instant answers on services and pricing' },
+        { ar: 'تذكير تلقائي قبل الموعد لتقليل الغياب', en: 'Automated reminders to reduce no-shows' }
       ],
       value: [
-        { ar: 'حجوزات 24/7 بدون أي مجهود من الموظفين', en: 'Bookings 24/7 with zero staff effort' },
-        { ar: 'تقليل الغياب عن المواعيد', en: 'Fewer no-shows through reminders' },
-        { ar: 'خدمة عملاء أكبر بدون موظفين أكتر', en: 'Scale support without scaling headcount' }
+        { ar: 'حجوزات 24/7 بدون ضغط على موظفي الاستقبال', en: '24/7 bookings with zero front-desk overload' },
+        { ar: 'تقليل نسبة الغياب عن المواعيد', en: 'Fewer missed appointments and empty slots' },
+        { ar: 'خدمة عملاء سريعة ترفع ثقة العميل', en: 'Fast response that builds immediate trust' }
       ],
-      tech: ['n8n', 'OpenAI', 'EvolutionAPI', 'WhatsApp', 'Google Sheets']
-    },
-    {
-      id: 'ai-sdr',
-      category: 'sales',
-      image: 'images/projects/ai_sales_sdr.webp',
-      videos: ['7WQ91SdPmzk', 'ccnMCRKQ7_c'],
-      industry: { ar: 'فرق المبيعات B2B', en: 'B2B Sales Teams' },
-      title: {
-        ar: 'منصة AI SDR لأتمتة المبيعات والمتابعة',
-        en: 'AI SDR & Sales Automation Platform'
-      },
-      tagline: {
-        ar: 'المبيعات الخارجية على الطيار الآلي — بحث، تخصيص، إرسال، ومتابعة.',
-        en: 'Outbound sales on autopilot — research, personalize, send, follow up.'
-      },
-      result: { ar: 'صفر Leads بتضيع من غير متابعة', en: 'Zero leads falling through the cracks' },
-      problem: {
-        ar: 'فرق المبيعات بتضيّع ساعات في البحث عن العملاء وكتابة إيميلات يدوي. معظم المتابعات بتتنسي، والعملاء بيبردوا لأن العملية بطيئة ويدوية.',
-        en: 'Sales teams spend hours researching prospects and writing emails by hand. Most follow-ups are forgotten and leads go cold because the process is slow and manual.'
-      },
-      solution: {
-        ar: 'منصة SDR بالـ AI بتبحث عن كل عميل، تكتبله رسالة مخصصة على حسب بروفايله، تحفظ كل حاجة في الـ CRM، وتشغّل متابعات مجدولة تلقائياً.',
-        en: 'An AI SDR that researches each prospect, writes tailored copy from their profile, syncs everything to the CRM and runs timed follow-up sequences automatically.'
-      },
-      features: [
-        { ar: 'بحث وتأهيل العملاء تلقائياً', en: 'Automated lead research & qualification' },
-        { ar: 'إيميل مخصص لكل عميل بالـ AI', en: 'AI-personalized email per lead' },
-        { ar: 'مزامنة مع الـ CRM', en: 'CRM sync & contact management' },
-        { ar: 'متابعات متعددة الخطوات', en: 'Multi-step follow-up sequences' },
-        { ar: 'تتبع أداء الحملات', en: 'Campaign performance tracking' }
-      ],
-      value: [
-        { ar: 'بيستبدل ساعات من شغل الـ SDR اليدوي', en: 'Replaces hours of manual SDR work' },
-        { ar: 'نسبة رد أعلى بفضل التخصيص الحقيقي', en: 'Higher reply rates through real personalization' },
-        { ar: 'توسيع المبيعات بدون توظيف', en: 'Scale outbound without scaling headcount' }
-      ],
-      tech: ['n8n', 'OpenAI', 'REST APIs', 'Google Sheets', 'Gmail']
-    },
-    {
-      id: 'restaurant-ordering',
-      category: 'agents',
-      image: 'images/projects/restaurant_ai_system.webp',
-      videos: ['CKGJTuB90hY'],
-      industry: { ar: 'المطاعم', en: 'Restaurants' },
-      title: {
-        ar: 'نظام طلبات وخدمة عملاء ذكي للمطاعم',
-        en: 'AI Restaurant Ordering & Customer Service System'
-      },
-      tagline: {
-        ar: 'بيحوّل أسئلة المنيو لطلبات مؤكدة — 24/7 بدون تدخل بشري.',
-        en: 'Turning menu inquiries into confirmed orders — 24/7, zero human intervention.'
-      },
-      result: { ar: 'طلبات تلقائية + إشعار فوري للمطبخ', en: 'Automatic orders + instant staff alerts' },
-      problem: {
-        ar: 'المطاعم بتستقبل عشرات الأسئلة يومياً عن الأصناف والأسعار والتوصيل. وقت الموظفين بيضيع في ردود متكررة بدل التشغيل.',
-        en: 'Restaurants receive dozens of daily questions about items, prices and delivery. Staff time is wasted on repetitive answers instead of operations.'
-      },
-      solution: {
-        ar: 'AI Agent مربوط بالمنيو لحظياً، بيفهم ميزانية العميل ويقترح أصناف، يجاوب على السياسات من قاعدة معرفة (RAG)، يسجل الطلب برقم مميز، ويبعت إشعار فوري للموظفين على تليجرام.',
-        en: 'An AI agent connected to the live menu that understands budgets, recommends items, answers policies from a RAG knowledge base, captures orders with a unique ID and alerts staff on Telegram instantly.'
-      },
-      features: [
-        { ar: 'محادثة طبيعية بالعربي', en: 'Natural Arabic conversation' },
-        { ar: 'اقتراحات حسب ميزانية العميل', en: 'Budget-based recommendations' },
-        { ar: 'RAG للأسئلة والسياسات', en: 'RAG for FAQ & policies' },
-        { ar: 'تسجيل الطلب برقم مميز', en: 'Order capture with unique IDs' },
-        { ar: 'إشعارات تليجرام فورية للموظفين', en: 'Real-time Telegram staff alerts' }
-      ],
-      value: [
-        { ar: 'تخفيف ضغط الأسئلة المتكررة عن الموظفين', en: 'Removes repetitive support load from staff' },
-        { ar: 'استلام الطلبات بدون أي فقد', en: 'Captures orders with zero drop-off' },
-        { ar: 'كل بيانات العملاء والطلبات في مكان واحد', en: 'All customer & order data in one place' }
-      ],
-      tech: ['n8n', 'OpenAI', 'Pinecone', 'Telegram', 'Google Sheets']
+      outcomes: [
+        { ar: 'توفير وقت الاستقبال', en: 'Saves Staff Time' },
+        { ar: 'تقليل الغياب', en: 'Fewer No-Shows' },
+        { ar: 'متاح 24/7', en: 'Always Available' }
+      ]
     },
     {
       id: 'enterprise-rag',
       category: 'agents',
-      image: 'images/projects/rag_knowledge_base.webp',
+      image: 'images/projects/thumb-knowledge-ai.webp',
       videos: ['zxAgNdlQ4jg'],
-      industry: { ar: 'شركات الخدمات', en: 'Service Companies' },
+      industry: { ar: 'شركات الخدمات والمبيعات', en: 'Service & Sales Companies' },
       title: {
-        ar: 'قاعدة معرفة ذكية (RAG) وموظف خدمة عملاء AI — TechnoHome',
-        en: 'Enterprise RAG Knowledge Base & Support Agent — TechnoHome'
+        ar: 'مساعد مبيعات وخدمة عملاء مربوط ببيانات الشركة — TechnoHome',
+        en: 'Company-Knowledge AI Support & Sales Agent — TechnoHome'
       },
       tagline: {
-        ar: 'كل معرفة شركتك متاحة فوراً من خلال الـ AI — بإجابات دقيقة من بياناتك الحقيقية.',
-        en: "Your company's entire knowledge, instantly accessible through AI."
+        ar: 'كل كتالوجات وأسعار وإجراءات شركتك في إجابات فورية دقيقة بدون انتظار موظف.',
+        en: 'Your entire catalog, pricing, and policies delivered in instant, accurate customer answers.'
       },
-      result: { ar: 'إجابات دقيقة فورية من مستندات الشركة', en: 'Instant, grounded answers from company docs' },
+      result: { ar: 'إجابات دقيقة فورية من مستندات الشركة بدون تخمين', en: 'Instant, accurate answers grounded in company docs' },
       problem: {
-        ar: 'شركات الخدمات عندها كتالوجات وأسعار وإجراءات وأسئلة شائعة كتير، بس المعلومات مشتتة وصعب توصلها بسرعة وقت المحادثة مع العميل.',
-        en: 'Service companies have catalogs, pricing, procedures and FAQs — but the knowledge is scattered and impossible to surface instantly during a customer conversation.'
+        ar: 'شركات الخدمات عندها كتالوجات وأسعار وإجراءات كتير، والموظف الجديد أو العميل بياخد وقت طويل عشان يوصل للمعلومة الصح.',
+        en: 'Service companies have extensive catalogs, pricing, and procedures — making it slow for staff and customers to get accurate answers during live chats.'
       },
       solution: {
-        ar: 'نظام RAG متكامل: تقسيم ذكي للمستندات بالـ AI، إثراء بالـ Metadata، Embeddings في Pinecone، و Agent بيسترجع المعلومة الصح قبل ما يجاوب — فمفيش هلوسة.',
-        en: 'A full RAG pipeline: LLM-based semantic chunking, metadata enrichment, embeddings in Pinecone and an agent that retrieves the right facts before answering — no hallucinations.'
+        ar: 'نظام معرفة مركزي مربوط بملفات الشركة الحقيقية: يقرأ الكتالوجات والأسعار ويرد على العميل أو الموظف بإجابة دقيقة وموثقة في ثواني.',
+        en: 'A central knowledge system connected directly to your company documents — answering pricing, service, and policy questions accurately in seconds.'
       },
       features: [
-        { ar: 'استيعاب ومعالجة المستندات بالكامل', en: 'End-to-end document ingestion' },
-        { ar: 'تقسيم دلالي ذكي بالـ LLM', en: 'LLM-based semantic chunking' },
-        { ar: 'Metadata لاسترجاع أدق', en: 'Metadata enrichment for precise retrieval' },
-        { ar: 'إجابات عن الخدمات والأسعار والإجراءات', en: 'Accurate Q&A on services, pricing & procedures' },
-        { ar: 'طبقة Agent للمبيعات وخدمة العملاء', en: 'AI sales & support agent layer' }
+        { ar: 'استرجاع المعلومة الصح من ملفات الشركة فقط', en: 'Answers strictly from your verified company docs' },
+        { ar: 'ردود دقيقة عن الأسعار والمواصفات والإجراءات', en: 'Accurate pricing, specs & policy responses' },
+        { ar: 'تأهيل العميل وتحويله للحجز أو المبيعات', en: 'Lead qualification and booking handoff' }
       ],
       value: [
-        { ar: 'المستندات الثابتة بقت نظام دعم ذكي', en: 'Static docs become an intelligent support system' },
-        { ar: 'تقليل الهلوسة بشكل جذري', en: 'Dramatically fewer hallucinations' },
-        { ar: 'تأهيل العملاء ودعم الحجوزات', en: 'Qualifies leads and supports bookings' }
+        { ar: 'تحويل ملفات الشركة الثابتة لموظف مبيعات ذكي', en: 'Turns static PDFs into a 24/7 sales assistant' },
+        { ar: 'تقليل الأخطاء في الأسعار والمعلومات', en: 'Eliminates inconsistent or wrong pricing quotes' },
+        { ar: 'توفير وقت تدريب الموظفين الجدد', en: 'Cuts onboarding and repetitive inquiry time' }
       ],
-      tech: ['n8n', 'OpenRouter', 'Gemini Embeddings', 'Pinecone', 'RAG']
+      outcomes: [
+        { ar: 'إجابات موثقة 100%', en: '100% Grounded' },
+        { ar: 'صفر تخمين', en: 'No Guesswork' },
+        { ar: 'دعم المبيعات', en: 'Sales Enablement' }
+      ]
     },
     {
-      id: 'bookyin',
+      id: 'ai-sdr',
       category: 'sales',
-      image: 'images/projects/bookstore_ai_assistant.webp',
-      videos: ['mReiUHoouCg'],
-      industry: { ar: 'التجارة الإلكترونية', en: 'E-commerce' },
+      image: 'images/projects/thumb-b2b-sales.webp',
+      videos: ['7WQ91SdPmzk', 'ccnMCRKQ7_c'],
+      industry: { ar: 'مبيعات الشركات B2B', en: 'B2B Sales Teams' },
       title: {
-        ar: 'BookyIN — مساعد مبيعات ذكي لمتجر كتب',
-        en: 'BookyIN — AI Bookstore Sales & Lead Generation Assistant'
+        ar: 'نظام أتمتة المبيعات والمتابعة المستمرة B2B',
+        en: 'B2B Sales Outreach & Follow-Up Automation'
       },
       tagline: {
-        ar: 'بيحوّل متجر ثابت لماكينة مبيعات ذكية بتفهم العميل وترشحله.',
-        en: 'Transforming a static bookstore into an intelligent sales engine.'
+        ar: 'مفيش عميل محتمل بيتنسي — بحث، رسالة مخصصة لكل شركة، ومتابعة أوتوماتيك.',
+        en: 'Zero leads falling through the cracks — automated prospect research, outreach, and follow-ups.'
       },
-      result: { ar: 'زوار بيتحولوا لعملاء مؤهلين تلقائياً', en: 'Visitors turned into qualified leads automatically' },
+      result: { ar: 'صفر عملاء بيتنسوا من غير متابعة', en: 'Zero leads forgotten without follow-up' },
       problem: {
-        ar: 'المتاجر الأونلاين بتخسر مشترين لأنها مش قادرة تقدم ترشيحات شخصية. الزائر بيتوه وسط المنتجات ويمشي من غير ما يشتري.',
-        en: 'Online stores lose buyers because they can’t personalize at scale. Visitors get overwhelmed and leave without buying.'
+        ar: 'فرق المبيعات بتضيّع ساعات يومياً في البحث عن العملاء وكتابة رسائل يدوي، ومعظم المتابعات بتتنسي فالعملاء بيبردوا.',
+        en: 'Sales teams lose hours daily researching prospects and writing manual emails, while follow-ups get forgotten and warm leads go cold.'
       },
       solution: {
-        ar: 'AI Sales Agent داخل المتجر بيتكلم مع الزائر، يفهم اهتماماته، يرشحله كتب مناسبة، يأهّله كعميل، ياخد بياناته، ويبعتله إيميل متابعة تلقائي.',
-        en: 'An embedded AI sales agent that chats with visitors, understands their interests, recommends books, qualifies them, captures contact info and triggers an automated follow-up email.'
+        ar: 'نظام مبيعات أوتوماتيك يجهز بيانات كل عميل، يبعت رسالة مخصصة لاحتياج شركته، ويسجل كل حاجة في الـ CRM مع متابعة مجدولة تلقائياً.',
+        en: 'An automated sales pipeline that enriches prospect profiles, sends tailored outreach, syncs to your CRM, and runs timed follow-up sequences.'
       },
       features: [
-        { ar: 'ترشيحات شخصية بالـ AI', en: 'AI-personalized recommendations' },
-        { ar: 'بحث لحظي في المنتجات عبر APIs', en: 'Real-time product search via APIs' },
-        { ar: 'تأهيل العملاء برقم Lead مميز', en: 'Lead qualification with unique IDs' },
-        { ar: 'CRM على Google Sheets', en: 'Google Sheets CRM' },
-        { ar: 'إيميل متابعة تلقائي', en: 'Automated Gmail follow-up' }
+        { ar: 'تجهيز وتأهيل قوائم العملاء تلقائياً', en: 'Automated prospect research & qualification' },
+        { ar: 'رسائل مخصصة لكل عميل حسب مجال شركته', en: 'Personalized messaging per target company' },
+        { ar: 'متابعات مجدولة وتحديث فوري للـ CRM', en: 'Scheduled follow-ups & automatic CRM sync' }
       ],
       value: [
-        { ar: 'زوار سلبيين بيتحولوا لعملاء محتملين', en: 'Passive visitors become qualified leads' },
-        { ar: 'تجربة شراء شخصية على نطاق واسع', en: 'Personalized shopping at scale' },
-        { ar: 'جلب عملاء بدون أي تدخل يدوي', en: 'Zero-touch customer acquisition' }
+        { ar: 'توفير ساعات من شغل المبيعات اليدوي المتكرر', en: 'Eliminates hours of repetitive manual outreach' },
+        { ar: 'نسبة ردود أعلى بفضل الرسائل المخصصة', en: 'Higher reply rates from tailored messaging' },
+        { ar: 'توسيع المبيعات من غير توظيف فريق أكبر', en: 'Scale outbound pipeline without hiring more reps' }
       ],
-      tech: ['n8n', 'OpenAI', 'REST APIs', 'Google Sheets', 'Gmail']
-    },
-    {
-      id: 'lead-gen-outreach',
-      category: 'sales',
-      image: 'images/projects/email_outreach_ai.webp',
-      videos: ['BURxhv2BQcQ'],
-      industry: { ar: 'الشركات والوكالات', en: 'Agencies & B2B' },
-      title: {
-        ar: 'نظام توليد عملاء وتواصل مخصص بالإيميل بالـ AI',
-        en: 'AI Lead Generation & Personalized Email Outreach'
-      },
-      tagline: {
-        ar: 'لاقي الناس الصح، وقولهم الكلام الصح — أوتوماتيك.',
-        en: 'Find the right people. Say the right thing. Automatically.'
-      },
-      result: { ar: 'Pipeline عملاء ثابت شغال في الخلفية', en: 'A consistent pipeline running in the background' },
-      problem: {
-        ar: 'إيجاد عملاء جدد بشكل مستمر بياخد وقت ومجهود كبير، والرسائل العامة مبتجيبش رد.',
-        en: 'Finding new clients consistently takes huge time and effort, and generic messages get ignored.'
-      },
-      solution: {
-        ar: 'نظام بيكتشف العملاء المؤهلين، يثري بياناتهم بالـ AI، ويبعت إيميلات مخصصة على نطاق واسع مع متابعات بتتكيف حسب التفاعل.',
-        en: 'A system that discovers qualified leads, enriches them with AI and sends personalized emails at scale — with follow-ups that adapt to engagement.'
-      },
-      features: [
-        { ar: 'اكتشاف وتأهيل العملاء تلقائياً', en: 'Automated lead discovery & qualification' },
-        { ar: 'نص إيميل مخصص لكل عميل', en: 'AI-written copy per prospect' },
-        { ar: 'متابعات متعددة الخطوات', en: 'Multi-step follow-ups' },
-        { ar: 'تتبع التفاعل ومزامنة CRM', en: 'Engagement tracking & CRM sync' }
-      ],
-      value: [
-        { ar: 'قمع مبيعات ثابت ومؤتمت', en: 'A consistent, automated top-of-funnel' },
-        { ar: 'تخصيص بدون مجهود يدوي', en: 'Personalization without manual effort' },
-        { ar: 'متابعات شغالة في الخلفية', en: 'Follow-ups running in the background' }
-      ],
-      tech: ['n8n', 'OpenAI', 'Google Sheets', 'Gmail', 'REST APIs']
-    },
-    {
-      id: 'landing-page-auditor',
-      category: 'automation',
-      image: 'images/projects/landing_page_auditor.webp',
-      embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7467182067739492353?compact=1',
-      industry: { ar: 'التسويق و CRO', en: 'Marketing & CRO' },
-      title: {
-        ar: 'Landing Page Auditor — تحليل صفحات الهبوط ومقارنة المنافسين بالـ AI',
-        en: 'Landing Page Auditor AI & Competitor Intelligence'
-      },
-      tagline: {
-        ar: 'تدقيق CRO احترافي ومقارنة بالمنافسين — أوتوماتيك بالكامل وبتقرير جاهز للعميل.',
-        en: 'Enterprise-grade CRO auditing and competitive benchmarking — fully automated.'
-      },
-      result: { ar: 'تدقيق في دقائق بدل ساعات + تقرير PDF', en: 'Audits in minutes, not hours + PDF report' },
-      problem: {
-        ar: 'تدقيق صفحات الهبوط يدوياً بياخد ساعات وبيعتمد على رأي شخصي، وأدوات المقارنة مبتقولكش "إيه اللي تصلحه" ولا بتفهم السوق المحلي.',
-        en: 'Manual CRO audits take hours and are subjective; competitor tools compare scores without telling you what to fix — and ignore regional market context.'
-      },
-      solution: {
-        ar: 'Pipeline من Agents: Scraping متخفي يتخطى Cloudflare، استخراج عناصر التسويق قبل ما الـ AI يشوفها، Agent بيكتشف المنافسين في السوق المحدد، تحليل الفجوات، وتقرير HTML/PDF بخطة عمل.',
-        en: 'An agentic pipeline: stealth scraping past Cloudflare, structured CRO extraction before the LLM, an agent that discovers regional competitors, gap analysis and HTML/PDF reports with an action plan.'
-      },
-      features: [
-        { ar: 'Scraping متخفي (Scrapling + Playwright)', en: 'Stealth scraping (Scrapling + Playwright)' },
-        { ar: 'استخراج عناصر الـ CRO بشكل منظم', en: 'Structured CRO element extraction' },
-        { ar: 'Agent لاكتشاف المنافسين (ReAct)', en: 'Autonomous competitor discovery (ReAct)' },
-        { ar: 'تحليل فجوات وخطة عمل بالأولويات', en: 'Gap analysis & prioritized action plan' },
-        { ar: 'تقارير بالعربي لعملاء المنطقة', en: 'Arabic reports for MENA clients' }
-      ],
-      value: [
-        { ar: 'وقت التدقيق من ساعات لدقائق', en: 'Audit time from hours to minutes' },
-        { ar: 'تحليل موضوعي ومنظم', en: 'Objective, structured analysis' },
-        { ar: 'تقارير جاهزة للعميل بدون تنسيق يدوي', en: 'Client-ready reports, zero formatting' }
-      ],
-      tech: ['Python', 'Playwright', 'LiteLLM', 'Pydantic', 'Gradio']
-    },
-    {
-      id: 'resume-analyzer',
-      category: 'automation',
-      image: 'images/projects/resume_analyzer_ai.webp',
-      videos: ['TQXmBMt0Fa8'],
-      industry: { ar: 'الموارد البشرية', en: 'HR & Recruiting' },
-      title: {
-        ar: 'محلل السير الذاتية الذكي لفرق الـ HR',
-        en: 'AI Resume Analyzer for HR Teams'
-      },
-      tagline: {
-        ar: 'تقييم ذكي وفوري لكل CV — في ثواني.',
-        en: 'Instant, intelligent feedback on every resume — in seconds.'
-      },
-      result: { ar: 'الفرز من ساعات لثواني', en: 'Screening from hours to seconds' },
-      problem: {
-        ar: 'فرق الـ HR بتقضي ساعات في فرز مئات السير الذاتية يدوياً لكل وظيفة.',
-        en: 'HR teams spend hours manually screening hundreds of resumes per opening.'
-      },
-      solution: {
-        ar: 'أداة بتقرأ الـ CV وتقيّمه مقابل الوصف الوظيفي، تديله درجة على معايير واضحة، وتطلع توصيات وملاحظات قابلة للتنفيذ.',
-        en: 'A tool that parses resumes, scores them against the job description on clear criteria and generates actionable recommendations.'
-      },
-      features: [
-        { ar: 'قراءة واستخراج بيانات الـ CV', en: 'Resume parsing & extraction' },
-        { ar: 'تقييم بالـ AI مقابل الوظيفة', en: 'AI scoring against job criteria' },
-        { ar: 'توصيات تفصيلية للتحسين', en: 'Detailed improvement recommendations' },
-        { ar: 'معالجة دفعات كاملة', en: 'Batch processing' }
-      ],
-      value: [
-        { ar: 'وقت الفرز من ساعات لثواني', en: 'Screening time from hours to seconds' },
-        { ar: 'تقييم ثابت وغير متحيز', en: 'Consistent, unbiased evaluation' }
-      ],
-      tech: ['n8n', 'OpenAI', 'REST APIs', 'Google Sheets']
+      outcomes: [
+        { ar: 'متابعة أوتوماتيك', en: 'Auto Follow-Up' },
+        { ar: 'توفير ساعات يومياً', en: 'Hours Saved Daily' },
+        { ar: 'مبيعات قابلة للتوسع', en: 'Scalable Pipeline' }
+      ]
     }
   ];
+
+  var ALL_PROJECTS = FLAGSHIP_PROJECTS.concat(PROJECTS);
 
   /* ---------------- Helpers ---------------- */
   function lang() {
@@ -404,7 +278,9 @@
       var badge = isVideo
         ? { ar: 'شاهد النظام شغال', en: 'Watch it in action' }
         : { ar: 'شاهد العرض', en: 'View the demo' };
-      var techChips = p.tech.slice(0, 4).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+      var outcomeChips = (p.outcomes || []).slice(0, 3).map(function (x) {
+        return '<span ' + i18nAttrs(x) + '>' + esc(x.ar) + '</span>';
+      }).join('');
       return '' +
         '<article class="case-card" data-category="' + p.category + '" data-id="' + p.id + '" tabindex="0" role="button" aria-haspopup="dialog">' +
           '<div class="case-media">' +
@@ -421,7 +297,7 @@
             '<h3 class="case-title" ' + i18nAttrs(p.title) + '>' + esc(p.title.ar) + '</h3>' +
             '<p class="case-tagline" ' + i18nAttrs(p.tagline) + '>' + esc(p.tagline.ar) + '</p>' +
             '<div class="case-result">' + ICON_CHECK + '<span ' + i18nAttrs(p.result) + '>' + esc(p.result.ar) + '</span></div>' +
-            '<div class="case-tech">' + techChips + '</div>' +
+            '<div class="case-tech">' + outcomeChips + '</div>' +
             '<span class="case-cta"><span ' + i18nAttrs(badge) + '>' + esc(badge.ar) + '</span>' + ICON_ARROW + '</span>' +
           '</div>' +
         '</article>';
@@ -445,12 +321,20 @@
 
   function waLink(p) {
     var msg = lang() === 'en'
-      ? 'Hi Mohamed, I saw the "' + p.title.en + '" system on your website and I want something similar for my business.'
-      : 'السلام عليكم يا محمد، شفت نظام "' + p.title.ar + '" على موقعك وعايز حاجة زيه في البيزنس بتاعي.';
+      ? 'Hi Mohamed, I saw "' + p.title.en + '" on your portfolio and I want a similar system for my business.'
+      : 'السلام عليكم يا محمد، شفت "' + p.title.ar + '" على موقعك ومحتاج نظام مشابه لشركتي.';
     return 'https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER + '&text=' + encodeURIComponent(msg);
   }
 
   function renderMedia(p) {
+    if (p.localVideo) {
+      mediaEl.className = 'pm-media';
+      mediaEl.innerHTML =
+        '<video controls autoplay playsinline preload="metadata" poster="' + esc(p.poster || '') + '" style="width:100%;height:100%;object-fit:contain;background:#000;">' +
+          '<source src="' + esc(p.localVideo) + '" type="video/webm">' +
+        '</video>';
+      return;
+    }
     if (p.embed) {
       mediaEl.className = 'pm-media is-post';
       mediaEl.innerHTML = '<iframe src="' + p.embed + '" title="' + esc(p.title.en) + '" allowfullscreen loading="lazy"></iframe>';
@@ -464,12 +348,12 @@
   function renderBody(p) {
     var L = lang();
     var labels = {
-      problem:  { ar: 'المشكلة', en: 'The Problem' },
-      solution: { ar: 'الحل', en: 'The Solution' },
-      features: { ar: 'النظام بيعمل إيه', en: 'What the system does' },
-      value:    { ar: 'القيمة للبيزنس', en: 'Business Value' },
-      stack:    { ar: 'التقنيات', en: 'Tech Stack' },
-      cta:      { ar: 'عايز نظام زي ده لشغلك؟ كلمني على واتساب', en: 'Want this for your business? Chat on WhatsApp' },
+      problem:  { ar: 'المشكلة في البيزنس', en: 'The Business Problem' },
+      solution: { ar: 'الحل والنظام', en: 'The Custom Solution' },
+      features: { ar: 'النظام بيعمل إيه لشركتك', en: 'What the System Does' },
+      value:    { ar: 'العائد على الاستثمار (ROI)', en: 'Business Value & ROI' },
+      outcomes: { ar: 'أبرز النتائج', en: 'Key Outcomes' },
+      cta:      { ar: 'عايز نظام زي ده لشركتك؟ احجز استشارة على واتساب', en: 'Want a system like this? Chat on WhatsApp' },
       prev:     { ar: 'السابق', en: 'Previous' },
       next:     { ar: 'التالي', en: 'Next' },
       video:    { ar: 'فيديو', en: 'Video' },
@@ -488,15 +372,17 @@
       return '<ul class="pm-list">' + items.map(function (it) { return '<li>' + ICON_CHECK + '<span>' + esc(t(it)) + '</span></li>'; }).join('') + '</ul>';
     };
 
-    var idx = PROJECTS.findIndex(function (x) { return x.id === p.id; });
-    var prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
-    var next = PROJECTS[(idx + 1) % PROJECTS.length];
+    var idx = ALL_PROJECTS.findIndex(function (x) { return x.id === p.id; });
+    var prev = ALL_PROJECTS[(idx - 1 + ALL_PROJECTS.length) % ALL_PROJECTS.length];
+    var next = ALL_PROJECTS[(idx + 1) % ALL_PROJECTS.length];
+
+    var catLabel = CATEGORIES[p.category] ? t(CATEGORIES[p.category]) : (L === 'en' ? 'Custom ERP' : 'نظام مخصص');
 
     bodyEl.innerHTML = '' +
       tabs +
       '<div class="pm-head">' +
         '<div class="case-meta">' +
-          '<span class="case-cat cat-' + p.category + '">' + esc(t(CATEGORIES[p.category])) + '</span>' +
+          '<span class="case-cat cat-' + (p.category === 'all' ? 'sales' : p.category) + '">' + esc(catLabel) + '</span>' +
           '<span class="case-industry">' + esc(t(p.industry)) + '</span>' +
         '</div>' +
         '<h3 id="pm-title" class="pm-title">' + esc(t(p.title)) + '</h3>' +
@@ -509,8 +395,7 @@
       '<div class="pm-cols">' +
         '<div><h4 class="pm-h">' + lb('features') + '</h4>' + list(p.features) + '</div>' +
         '<div><h4 class="pm-h">' + lb('value') + '</h4>' + list(p.value) +
-          '<h4 class="pm-h" style="margin-top:1.25rem">' + lb('stack') + '</h4>' +
-          '<div class="case-tech">' + p.tech.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+          (p.outcomes ? '<h4 class="pm-h" style="margin-top:1.25rem">' + lb('outcomes') + '</h4><div class="case-tech">' + p.outcomes.map(function (x) { return '<span>' + esc(t(x)) + '</span>'; }).join('') + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<a class="btn btn-primary pm-cta" target="_blank" rel="noopener" href="' + waLink(p) + '">' + lb('cta') + ICON_ARROW + '</a>' +
@@ -522,7 +407,7 @@
   }
 
   function openProject(id, opts) {
-    var p = PROJECTS.find(function (x) { return x.id === id; });
+    var p = ALL_PROJECTS.find(function (x) { return x.id === id; });
     if (!p) return;
     if (!modal.classList.contains('active')) lastFocus = document.activeElement;
     currentId = id;
@@ -544,7 +429,7 @@
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    mediaEl.innerHTML = ''; // stops the video immediately
+    mediaEl.innerHTML = ''; // stops video immediately
     currentId = null;
     if (location.hash.indexOf('#p=') === 0) {
       history.replaceState(null, '', location.pathname + location.search + '#projects');
@@ -565,7 +450,7 @@
       var tab = e.target.closest('.pm-tab');
       if (tab) {
         currentVideo = parseInt(tab.getAttribute('data-video'), 10) || 0;
-        var p = PROJECTS.find(function (x) { return x.id === currentId; });
+        var p = ALL_PROJECTS.find(function (x) { return x.id === currentId; });
         renderMedia(p);
         modal.querySelectorAll('.pm-tab').forEach(function (b, i) {
           b.classList.toggle('active', i === currentVideo);
@@ -585,11 +470,25 @@
       }
     });
 
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('[data-open-project]');
+      if (trigger) {
+        e.preventDefault();
+        openProject(trigger.getAttribute('data-open-project'));
+      }
+    });
+
     document.addEventListener('keydown', function (e) {
+      var trigger = e.target.closest && e.target.closest('[data-open-project]');
+      if (trigger && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openProject(trigger.getAttribute('data-open-project'));
+        return;
+      }
       if (!modal.classList.contains('active')) return;
       if (e.key === 'Escape') closeProject();
-      if (e.key === 'Tab') { // simple focus trap
-        var f = modal.querySelectorAll('button, a[href], iframe, [tabindex]:not([tabindex="-1"])');
+      if (e.key === 'Tab') {
+        var f = modal.querySelectorAll('button, a[href], iframe, video, [tabindex]:not([tabindex="-1"])');
         if (!f.length) return;
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -597,10 +496,9 @@
       }
     });
 
-    // Re-render modal text if language changes while open
     new MutationObserver(function () {
       if (currentId) {
-        var p = PROJECTS.find(function (x) { return x.id === currentId; });
+        var p = ALL_PROJECTS.find(function (x) { return x.id === currentId; });
         renderBody(p);
       }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
@@ -611,38 +509,39 @@
     if (m) openProject(m[1], { fromHash: true });
   }
 
-  /* ---------------- Platform gallery ---------------- */
-  function initPlatformGallery() {
-    var root = document.querySelector('.platform-showcase');
-    if (!root) return;
-    var main = root.querySelector('.pg-main img');
-    var url = root.querySelector('.pg-url');
-    var link = root.querySelector('.pg-main');
-    root.querySelectorAll('.pg-thumb').forEach(function (th) {
-      th.addEventListener('click', function () {
-        root.querySelectorAll('.pg-thumb').forEach(function (x) { x.classList.remove('active'); });
-        th.classList.add('active');
-        main.style.opacity = '0';
-        setTimeout(function () {
-          main.src = th.getAttribute('data-src');
-          main.alt = th.getAttribute('data-alt') || '';
-          url.textContent = th.getAttribute('data-url');
-          link.href = 'https://' + th.getAttribute('data-url').split('/')[0] + '/';
-          main.style.opacity = '1';
-        }, 150);
+  /* ---------------- Platform galleries (Watanya ERP & LMS) ---------------- */
+  function initPlatformGalleries() {
+    document.querySelectorAll('.platform-showcase').forEach(function (root) {
+      var main = root.querySelector('.pg-main img');
+      var url = root.querySelector('.pg-url');
+      var link = root.querySelector('a.pg-main');
+      if (!main || !url) return;
+      root.querySelectorAll('.pg-thumb').forEach(function (th) {
+        th.addEventListener('click', function () {
+          root.querySelectorAll('.pg-thumb').forEach(function (x) { x.classList.remove('active'); });
+          th.classList.add('active');
+          main.style.opacity = '0';
+          setTimeout(function () {
+            main.src = th.getAttribute('data-src');
+            main.alt = th.getAttribute('data-alt') || '';
+            url.textContent = th.getAttribute('data-url');
+            if (link) {
+              link.href = 'https://' + th.getAttribute('data-url').split('/')[0] + '/';
+            }
+            main.style.opacity = '1';
+          }, 150);
+        });
       });
     });
   }
 
   /* ---------------- Boot ---------------- */
-  // Render immediately (script is deferred → runs before DOMContentLoaded),
-  // so the global language switcher in script.js translates the new nodes too.
   var filters = document.getElementById('projectFilters');
   var grid = document.getElementById('projectsGrid');
   if (filters) renderFilters(filters);
   if (grid) renderCards(grid);
   initModal();
-  initPlatformGallery();
+  initPlatformGalleries();
   window.addEventListener('hashchange', handleHash);
   document.addEventListener('DOMContentLoaded', handleHash);
 })();
